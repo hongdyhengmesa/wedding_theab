@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 240">
+  <defs>
+    <linearGradient id="sage" x2=".8" y2="1">
+      <stop stop-color="#b6bd93"/>
+      <stop offset="1" stop-color="#536c50"/>
+    </linearGradient>
+    <g id="leaf">
+      <path fill="url(#sage)" d="M0 0Q-21-26 1-65Q21-24 0 0"/>
+      <path fill="#405c44" opacity=".28" d="M0 0Q-21-26 1-65Q-4-26 0 0"/>
+      <path fill="none" stroke="#f6eccc" stroke-width=".7" d="M0 0Q-4-27 1-61"/>
+    </g>
+    <g id="stem">
+      <path d="M0 0Q46-64 151-90M45-44l7-18M81-65l8-17M79-64l21 2M30-32l26-2" fill="none" stroke="#918454" stroke-width="1.4"/>
+      <use href="#leaf" transform="translate(51 -58) rotate(9) scale(.93)"/>
+      <use href="#leaf" transform="translate(89 -81) rotate(28) scale(.78)"/>
+      <use href="#leaf" transform="translate(95 -62) rotate(102) scale(.94)"/>
+      <use href="#leaf" transform="translate(48 -34) rotate(108)"/>
+      <use href="#leaf" transform="translate(127 -83) rotate(76) scale(.9)"/>
+    </g>
+    <g id="bud" fill="#bd9854" stroke="#bd9854">
+      <path d="M0 0Q8-34 0-70M4-36l15-22M4-25l-15-20" fill="none"/>
+      <circle cy="-70" r="3"/><circle cx="19" cy="-58" r="2"/><circle cx="-11" cy="-45" r="2.6"/>
+    </g>
+  </defs>
+  <use href="#stem" transform="translate(4 232) rotate(-27) scale(1.11)" opacity=".84"/>
+  <use href="#stem" transform="translate(4 232) rotate(14) scale(1.21)" opacity=".9"/>
+  <use href="#bud" transform="translate(31 192) rotate(34) scale(1.45)"/>
+  <use href="#bud" transform="translate(114 214) rotate(60)"/>
+  <use href="#leaf" transform="translate(4 232) rotate(39) scale(1.3)"/>
+</svg>

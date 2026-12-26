@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 160" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wine" x2="0" y2="1">
+      <stop stop-color="#170109"/><stop offset=".46" stop-color="#52091c"/>
+      <stop offset=".7" stop-color="#811632"/><stop offset="1" stop-color="#29020e"/>
+    </linearGradient>
+    <linearGradient id="olive" x2="0" y2="1">
+      <stop stop-color="#100d07"/><stop offset=".6" stop-color="#453d24"/>
+      <stop offset=".82" stop-color="#625737"/><stop offset="1" stop-color="#201d11"/>
+    </linearGradient>
+    <g id="fold">
+      <path d="M0 0Q160 285 320 0Z" stroke="#bd8d4a" stroke-width="2"/>
+      <path d="M0 0Q160 255 320 0Z"/>
+      <path d="M0 0Q160 198 320 0Z"/>
+      <path d="M0 0Q160 128 320 0Z"/>
+    </g>
+    <g id="side">
+      <use href="#fold" transform="translate(-125 0)" fill="url(#olive)"/>
+      <use href="#fold" transform="translate(-110 0) scale(1 .72)" fill="url(#wine)"/>
+      <use href="#fold" transform="translate(-12 0) scale(1.16 .58)" fill="url(#wine)"/>
+    </g>
+  </defs>
+  <use href="#fold" transform="translate(40 0) scale(2.25 .52)" fill="url(#olive)"/>
+  <use href="#side"/>
+  <use href="#side" transform="translate(800 0) scale(-1 1)"/>
+</svg>

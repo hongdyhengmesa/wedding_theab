@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="velvet">
+      <stop stop-color="#20030c"/><stop offset=".18" stop-color="#51071b"/>
+      <stop offset=".34" stop-color="#811631"/><stop offset=".48" stop-color="#5c0a20"/>
+      <stop offset=".76" stop-color="#330310"/><stop offset="1" stop-color="#160209"/>
+    </linearGradient>
+    <linearGradient id="olive">
+      <stop stop-color="#19150e"/><stop offset=".29" stop-color="#50472c"/>
+      <stop offset=".5" stop-color="#342f1a"/><stop offset=".78" stop-color="#17160e"/>
+      <stop offset="1" stop-color="#090906"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-opacity=".85"/><stop offset=".27" stop-opacity="0"/>
+      <stop offset=".72" stop-opacity=".38"/><stop offset="1" stop-opacity=".06"/>
+    </linearGradient>
+    <path id="cloth" d="M0 0H198Q167 624 60 694L94 900H0Z"/>
+  </defs>
+  <use href="#cloth" fill="url(#velvet)" stroke="#b5763e" stroke-width="2"/>
+  <path fill="url(#velvet)" d="M0 0H149Q160 592 57 690L74 900H0Z"/>
+  <path fill="url(#velvet)" d="M37 0H129Q126 561 47 688L68 900H37Z"/>
+  <path fill="url(#olive)" d="M0 0H79Q68 538 56 678L74 900H0Z"/>
+  <path fill="url(#olive)" d="M0 0H41L31 684L39 900H0Z"/>
+  <use href="#cloth" fill="url(#shade)"/>
+</svg>

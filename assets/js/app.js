@@ -29,6 +29,8 @@ const soundBtn = document.querySelector('#soundBtn');
 
 // Disable scrolling at the start
 document.body.style.overflow = 'hidden';
+const invitation = $$('.app, #quicknav, #top');
+invitation.forEach(el => el.inert = true);
 
 function updateSoundUI(){
   soundBtn.classList.toggle('is-muted', myVideo.muted);
@@ -36,22 +38,22 @@ function updateSoundUI(){
   soundBtn.setAttribute('aria-label', myVideo.muted ? 'Unmute sound' : 'Mute sound');
 }
 
-// Respect a visitor's reduced-motion preference for the door reveal.
+// Respect a visitor's reduced-motion preference for the cover reveal.
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Click "បើកសំបត្រ" on the cover
 openBtn.onclick = () => {
   if (cover.classList.contains('opening')) return;
 
-  // 1. Start the door-swing animation
   cover.classList.add('opening');
-
-  // 2. Show the video modal and play from the start (the doors hide this swap)
+  cover.inert = true;
+  viewLetterBtn.classList.add('show');
   videoModal.style.display = 'block';
   myVideo.currentTime = 0;
   const play = myVideo.play();
   if (play && typeof play.catch === 'function') {
     play.catch(() => {
+      if (videoModal.style.display === 'none') return;
       // Autoplay with sound was blocked — retry muted.
       myVideo.muted = true;
       updateSoundUI();
@@ -59,27 +61,21 @@ openBtn.onclick = () => {
     });
   }
 
-  // 3. Hide the cover once the doors have swung away
   setTimeout(() => {
     cover.style.display = 'none';
-  }, reduceMotion ? 220 : 1550);
-
-  // 4. Reveal the "មើលសំបុត្រ" button as a fallback while the video plays
-  setTimeout(() => {
-    viewLetterBtn.classList.add('show');
-  }, 3000);
+    if (videoModal.style.display !== 'none') viewLetterBtn.focus({preventScroll:true});
+  }, reduceMotion ? 0 : 550);
 };
-
-myVideo.addEventListener('ended', () => viewLetterBtn.classList.add('show'));
-myVideo.addEventListener('error', () => viewLetterBtn.classList.add('show'));
 
 // Click "មើលសំបុត្រ"
 viewLetterBtn.onclick = () => {
   videoModal.style.display = 'none';
   myVideo.pause();
+  invitation.forEach(el => el.inert = false);
   document.body.style.overflow = '';
   // Start the hero entrance animation once the invitation is revealed
   document.body.classList.add('ready');
+  $('#home .scroll').focus({preventScroll:true});
 };
 
 // Mute / unmute button
@@ -174,12 +170,17 @@ function openLightbox(index){
   renderLightbox();
   lb.classList.add('show');
   document.body.style.overflow = 'hidden';
+  invitation.forEach(el => el.inert = true);
+  lb.inert = false;
   const closeBtn = lb.querySelector('.lb-close');
   if (closeBtn) closeBtn.focus();
 }
 function closeLightbox(){
   if (!lb) return;
+  if (!lb.classList.contains('show')) return;
   lb.classList.remove('show');
+  lb.inert = true;
+  invitation.forEach(el => el.inert = false);
   document.body.style.overflow = lbScroll || '';
   if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
 }
@@ -216,7 +217,7 @@ addEventListener('keydown', e => {
 
 /* scroll indicator */
 const scrollCue = $('#home .scroll');
-if (scrollCue) scrollCue.onclick = () => $('#family').scrollIntoView({behavior:'smooth'});
+if (scrollCue) scrollCue.onclick = () => $('#family').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'});
 
 /* quick-jump dropdown navigation (reference style) */
 const qn = $('#qnDropdown');
