@@ -27,16 +27,56 @@ const myVideo = document.querySelector('#myVideo');
 const viewLetterBtn = document.querySelector('#viewLetterBtn');
 const soundBtn = document.querySelector('#soundBtn');
 
+const guestName = new URLSearchParams(location.search).get('guest')?.trim();
+if (guestName) $('#guestName').textContent = guestName;
+
+const petals = $('.gold-petals');
+for (let i = 0; i < 18; i++) {
+  const petal = document.createElement('i');
+  petal.style.left = (i * 37 % 100) + '%';
+  petal.style.animationDuration = (10 + i % 7) + 's';
+  petal.style.animationDelay = -(i * 2.73) + 's';
+  petal.style.scale = 0.55 + (i % 6) * 0.1;
+  petals.append(petal);
+}
+
 // Disable scrolling at the start
 document.body.style.overflow = 'hidden';
 const invitation = $$('.app, #quicknav, #top');
 invitation.forEach(el => el.inert = true);
 
+// A single audio player keeps its position across the cover, video and letter.
+const soundtrack = $('#soundtrack');
+soundtrack.volume = 0.55;
+let soundChoiceMade = false;
+
 function updateSoundUI(){
-  soundBtn.classList.toggle('is-muted', myVideo.muted);
-  soundBtn.setAttribute('aria-pressed', String(myVideo.muted));
-  soundBtn.setAttribute('aria-label', myVideo.muted ? 'Unmute sound' : 'Mute sound');
+  soundBtn.classList.toggle('is-muted', soundtrack.paused);
+  soundBtn.setAttribute('aria-pressed', String(!soundtrack.paused));
 }
+
+function startSound(){
+  soundtrack.play().catch(updateSoundUI);
+}
+
+soundtrack.addEventListener('play', updateSoundUI);
+soundtrack.addEventListener('pause', updateSoundUI);
+soundBtn.onclick = () => {
+  soundChoiceMade = true;
+  if (soundtrack.paused) startSound();
+  else soundtrack.pause();
+};
+
+// If audible autoplay is blocked, retry during a gesture on the cover.
+function startCoverMusic(){
+  if (!soundChoiceMade && soundtrack.paused) startSound();
+}
+cover.addEventListener('pointerup', startCoverMusic);
+cover.addEventListener('click', startCoverMusic, {capture:true});
+cover.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') startCoverMusic();
+});
+startCoverMusic();
 
 // Respect a visitor's reduced-motion preference for the cover reveal.
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,16 +90,8 @@ openBtn.onclick = () => {
   viewLetterBtn.classList.add('show');
   videoModal.style.display = 'block';
   myVideo.currentTime = 0;
-  const play = myVideo.play();
-  if (play && typeof play.catch === 'function') {
-    play.catch(() => {
-      if (videoModal.style.display === 'none') return;
-      // Autoplay with sound was blocked — retry muted.
-      myVideo.muted = true;
-      updateSoundUI();
-      myVideo.play().catch(() => {});
-    });
-  }
+  // Keep the letter accessible even if the browser cannot play the intro.
+  myVideo.play().catch(() => viewLetterBtn.focus({preventScroll:true}));
 
   setTimeout(() => {
     cover.style.display = 'none';
@@ -74,16 +106,10 @@ viewLetterBtn.onclick = () => {
   invitation.forEach(el => el.inert = false);
   document.body.style.overflow = '';
   // Start the hero entrance animation once the invitation is revealed
+  document.body.append(petals);
   document.body.classList.add('ready');
-  $('#home .scroll').focus({preventScroll:true});
+  $('#home').focus({preventScroll:true});
 };
-
-// Mute / unmute button
-soundBtn.onclick = () => {
-  myVideo.muted = !myVideo.muted;
-  updateSoundUI();
-};
-updateSoundUI();
 
 /* countdown */
 function tick(){
@@ -124,6 +150,15 @@ if (addCal) {
     + '&dates=' + gcalDate(WEDDING) + '/' + gcalDate(end)
     + '&location=' + encodeURIComponent('Prey Samraong Village, Prey Poun Commune, Kampong Trabek District, Prey Veng Province')
     + '&details=' + encodeURIComponent('Wedding celebration of Pum Siven and Kun Sreymao.');
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wedding Invitation//EN',
+    'BEGIN:VEVENT', 'UID:siven-sreymao-' + gcalDate(WEDDING) + '@wedding.local',
+    'DTSTAMP:' + gcalDate(new Date()), 'DTSTART:' + gcalDate(WEDDING),
+    'DTEND:' + gcalDate(end), 'SUMMARY:Wedding of Pum Siven & Kun Sreymao',
+    'LOCATION:Prey Samraong Village – Kampong Trabek – Prey Veng',
+    'URL:https://maps.app.goo.gl/tjS3XYM9EuLsvVmq8', 'END:VEVENT', 'END:VCALENDAR', ''
+  ].join('\r\n');
+  $('#saveCal').href = URL.createObjectURL(new Blob([ics], {type:'text/calendar;charset=utf-8'}));
   addCal.addEventListener('click', () => window.open(url, '_blank', 'noopener'));
 }
 
@@ -133,19 +168,71 @@ const thumbOf = p => /^assets\/images\//.test(p)
   ? p.replace('assets/images/', 'assets/images/thumbs/')
   : p;
 
-// Mosaic pattern borrowed from the reference: tall and standard portraits,
-// with the landscape photos given the full-width lead/wide tiles.
-const tilePattern = ['g-tall','','g-big','','','g-wide','g-tall'];
-const tileClass = i => tilePattern[i % tilePattern.length];
-
 const gal = $('#gal');
-if (gal) {
-  gal.innerHTML = PHOTOS.map((p, i) =>
-    `<button class="g-tile ${tileClass(i)}" type="button" data-src="${p}" data-index="${i}" aria-label="View wedding photo ${i+1}">
-      <span class="g-media"><img src="${thumbOf(p)}" alt="Wedding photo ${i+1}" loading="lazy" decoding="async"
-           onerror="this.onerror=null;this.src='${p}'"></span>
-    </button>`
-  ).join('');
+const dots = $('#photoDots');
+let currentPhoto = 0;
+function selectPhoto(index){
+  const count = PHOTOS.length;
+  currentPhoto = (index + count) % count;
+  Array.from(gal.children).forEach((tile, i) => {
+    const offset = (i - currentPhoto + count) % count;
+    tile.dataset.position = offset === 0 ? 'center' : offset === 1 ? 'next' : offset === count - 1 ? 'prev' : 'hidden';
+    tile.tabIndex = offset === 0 ? 0 : -1;
+    dots.children[i].setAttribute('aria-current', String(offset === 0));
+  });
+}
+
+if (gal && PHOTOS.length) {
+  PHOTOS.forEach((src, i) => {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'g-tile';
+    const img = new Image();
+    img.alt = 'Wedding photo ' + (i + 1);
+    img.loading = 'lazy';
+    img.src = thumbOf(src);
+    img.onerror = function(){ this.onerror = null; this.src = src; };
+    const reflection = img.cloneNode();
+    reflection.alt = '';
+    reflection.className = 'reflection';
+    reflection.onerror = img.onerror;
+    tile.append(img, reflection);
+    tile.onclick = () => i === currentPhoto ? openLightbox(i) : selectPhoto(i);
+    gal.append(tile);
+
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'Show photo ' + (i + 1));
+    dot.onclick = () => selectPhoto(i);
+    dots.append(dot);
+  });
+  selectPhoto(0);
+  gal.onkeydown = event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    selectPhoto(currentPhoto + (event.key === 'ArrowLeft' ? -1 : 1));
+    gal.children[currentPhoto].focus({preventScroll:true});
+  };
+  let startX = null;
+  let swiped = false;
+  gal.onpointerdown = event => {
+    if (!event.isPrimary) return;
+    startX = event.clientX;
+    swiped = false;
+    event.target.setPointerCapture(event.pointerId);
+  };
+  gal.onpointercancel = () => { startX = null; };
+  gal.onpointerup = event => {
+    if (!event.isPrimary || startX === null) return;
+    const delta = event.clientX - startX;
+    startX = null;
+    if (Math.abs(delta) < 35) return;
+    swiped = true;
+    selectPhoto(currentPhoto + (delta < 0 ? 1 : -1));
+  };
+  gal.addEventListener('click', event => {
+    if (swiped && event.detail) event.stopPropagation();
+  }, true);
 }
 
 const lb = $('#lb');
@@ -153,7 +240,6 @@ const lbImg = lb ? lb.querySelector('img') : null;
 const lbCount = $('#lbCount');
 let lbIndex = 0;
 let lbScroll = '';
-let lbLastFocus = null;
 
 function renderLightbox(){
   if (!lbImg) return;
@@ -166,7 +252,6 @@ function openLightbox(index){
   if (!lb || !lbImg) return;
   lbIndex = (index + PHOTOS.length) % PHOTOS.length;
   lbScroll = document.body.style.overflow;
-  lbLastFocus = document.activeElement;
   renderLightbox();
   lb.classList.add('show');
   document.body.style.overflow = 'hidden';
@@ -178,11 +263,12 @@ function openLightbox(index){
 function closeLightbox(){
   if (!lb) return;
   if (!lb.classList.contains('show')) return;
+  selectPhoto(lbIndex);
   lb.classList.remove('show');
   lb.inert = true;
   invitation.forEach(el => el.inert = false);
   document.body.style.overflow = lbScroll || '';
-  if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
+  gal.children[currentPhoto].focus({preventScroll:true});
 }
 function stepLightbox(dir){
   if (!lb || !lb.classList.contains('show')) return;
@@ -190,13 +276,6 @@ function stepLightbox(dir){
   renderLightbox();
 }
 
-if (gal) {
-  gal.addEventListener('click', e => {
-    const tile = e.target.closest('.g-tile');
-    if (!tile) return;
-    openLightbox(Number(tile.dataset.index) || 0);
-  });
-}
 if (lb) {
   lb.addEventListener('click', e => {
     if (e.target === lb) closeLightbox();
@@ -214,10 +293,6 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') stepLightbox(-1);
   else if (e.key === 'ArrowRight') stepLightbox(1);
 });
-
-/* scroll indicator */
-const scrollCue = $('#home .scroll');
-if (scrollCue) scrollCue.onclick = () => $('#family').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'});
 
 /* quick-jump dropdown navigation (reference style) */
 const qn = $('#qnDropdown');
@@ -240,6 +315,12 @@ function setQnActive(item){
 }
 function setQnOpen(open){
   if (!qn || !qnTrigger) return;
+  if (open) {
+    const {top, bottom} = qnTrigger.getBoundingClientRect();
+    const below = innerHeight - bottom;
+    qn.classList.toggle('below', below > top);
+    qn.style.setProperty('--menu-room', Math.max(top, below) - 20 + 'px');
+  }
   qn.classList.toggle('open', open);
   qnTrigger.setAttribute('aria-expanded', String(open));
 }

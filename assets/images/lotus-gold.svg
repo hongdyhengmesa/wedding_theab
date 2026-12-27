@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 68">
+  <defs>
+    <linearGradient id="gold" x2=".2" y2="1">
+      <stop stop-color="#87561a"/><stop offset=".48" stop-color="#e5bd6c"/><stop offset="1" stop-color="#996220"/>
+    </linearGradient>
+    <g id="branch" stroke="url(#gold)" stroke-width="1.25">
+      <path fill="none" d="M100 52Q73 49 52 31C25 10 11 46 29 43Q38 40 31 35Q27 33 26 38M86 47Q50 53 30 28Q20 14 15 24M9 55Q58 51 100 56"/>
+      <path fill="url(#gold)" d="M100 51Q80 49 77 33Q94 34 100 51M95 51Q73 55 62 44Q81 42 95 51M45 27Q39 17 33 18Q36 26 45 27M51 30Q43 15 40 16Q42 27 51 30M58 35Q53 19 49 20Q50 30 58 35M66 40Q62 23 57 24Q57 35 66 40M74 44Q72 30 65 29Q66 39 74 44"/>
+      <circle cx="8" cy="55" r="1.6" fill="#bf9246"/>
+    </g>
+  </defs>
+  <use href="#branch"/><use href="#branch" transform="translate(200) scale(-1 1)"/>
+  <path d="M100 1Q83 24 100 44Q117 24 100 1M100 40Q96 18 80 17Q82 33 100 40M100 40Q104 18 120 17Q118 33 100 40" fill="url(#gold)"/>
+  <path stroke="#bf9246" stroke-width="2" stroke-linecap="round" stroke-dasharray=".5 7" fill="none" d="M34 59Q100 69 166 59"/>
+</svg>

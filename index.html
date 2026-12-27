@@ -9,7 +9,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#22220f" />
+    <meta name="theme-color" content="#fbf5e5" />
     <meta
       name="description"
       content="Wedding invitation of Pum Siven and Kun Sreymao — Tuesday, 18 May 2027, Prey Veng."
@@ -29,6 +29,7 @@
     <noscript>
       <style>
         #cover,
+        #soundBtn,
         #videoModal {
           display: none !important;
         }
@@ -124,57 +125,63 @@
         <path d="M18 6 6 18" />
         <path d="m6 6 12 12" />
       </symbol>
-      <symbol id="i-volume" viewBox="0 0 24 24">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-      </symbol>
-      <symbol id="i-volume-x" viewBox="0 0 24 24">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-        <line x1="22" x2="16" y1="9" y2="15" />
-        <line x1="16" x2="22" y1="9" y2="15" />
-      </symbol>
     </svg>
 
-    <div class="paper backdrop" aria-hidden="true"><div class="valance"></div></div>
+
+    <audio id="soundtrack" src="assets/audio/invitation.m4a" loop preload="none"></audio>
+    <button id="soundBtn" class="is-muted" type="button" aria-pressed="false">
+      <svg class="icon cover-note" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 18V5l13-3v13"/><circle cx="3.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>
+      </svg>
+      <span class="kh">សំឡេង</span>
+      <span class="en">Sound</span>
+    </button>
 
     <!-- Invitation cover -->
     <div id="cover">
-      <div class="stationery paper">
-        <div class="valance" aria-hidden="true"></div>
+      <div class="stationery">
+        <img class="cover-photo" src="assets/images/4.jpg" fetchpriority="high" alt="Pum Siven &amp; Kun Sreymao" />
+        <div class="gold-petals" aria-hidden="true"></div>
         <div class="lang cover-lang" role="group" aria-label="Language">
           <button type="button" data-l="kh" aria-pressed="true">KH</button>
           <button type="button" data-l="en" aria-pressed="false">EN</button>
         </div>
-        <div class="portrait">
-          <img src="assets/images/Rectangle1.png" width="440" height="916"
-               alt="Pum Siven &amp; Kun Sreymao" fetchpriority="high" />
-        </div>
-        <div class="frame">
-          <svg class="rings" viewBox="0 0 72 50" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <circle cx="26" cy="30" r="16"/>
-            <circle cx="46" cy="30" r="16"/>
-            <path d="M36 2v7M25 4l4 6M47 4l-4 6"/>
-          </svg>
+        <header class="cover-heading">
           <h1>
-            <span class="kh">សិរីសួស្តីអាពាហ៍ពិពាហ៍</span>
-            <span class="en">Wedding Invitation</span>
+            <svg viewBox="0 0 360 76">
+              <defs><path id="titleArc" d="M5 67 Q180 -2 355 67" /></defs>
+              <text text-anchor="middle" fill="currentColor">
+                <textPath class="kh" href="#titleArc" startOffset="50%">សិរីសួស្តីអាពាហ៍ពិពាហ៍</textPath>
+                <textPath class="en" href="#titleArc" startOffset="50%">Wedding Invitation</textPath>
+              </text>
+            </svg>
           </h1>
-          <div class="names">
-            <img class="kh" src="assets/images/Name.png" width="1662" height="1290"
-                 alt="ពុំ ស៊ីវ៉ែន និង គុន ស្រីម៉ៅ" />
-            <span class="en">Pum Siven <em>&amp;</em> Kun Sreymao</span>
-          </div>
-          <time class="cover-date" datetime="2027-05-18">
-            <span class="kh">ថ្ងៃអង្គារ ទី១៨ ខែឧសភា ឆ្នាំ២០២៧</span>
-            <span class="en">Tuesday, 18 May 2027</span>
-          </time>
-          <p>
-            <span class="kh">សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយស</span>
-            <span class="en">We would be honoured to have you join us</span>
+          <p class="cover-names">
+            <span class="kh">ពុំ ស៊ីវ៉ែន <small>និង</small> គុន ស្រីម៉ៅ</span>
+            <span class="en">Pum Siven <small>&amp;</small> Kun Sreymao</span>
           </p>
-          <button class="btn" id="openBtn" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+        </header>
+        <div class="cover-details">
+          <p class="welcome">
+            <span class="kh">សូមគោរពអញ្ជើញ</span>
+            <span class="en">We would be honoured to welcome</span>
+          </p>
+          <p class="guest-plaque">
+            <span id="guestName"><span class="kh">ភ្ញៀវកិត្តិយស</span><span class="en">Our Honoured Guests</span></span>
+          </p>
+          <time class="cover-date" datetime="2027-05-18T17:00:00+07:00">
+            <span class="kh">ថ្ងៃអង្គារ ទី១៨ ខែឧសភា ឆ្នាំ២០២៧ · ម៉ោង ៥:០០ ល្ងាច</span>
+            <span class="en">Tuesday, 18 May 2027 · 5:00 PM</span>
+          </time>
+          <button id="openBtn" type="button">
+            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#916222">
+              <circle cx="22" cy="22" r="20" fill="#e5b657" stroke-width="2"/>
+              <circle cx="22" cy="22" r="17" stroke="#fff1b3"/>
+              <path id="sealLeaf" d="M22 22Q11 7 22 7Q33 7 22 22" fill="#ffed9a"/>
+              <use href="#sealLeaf" transform="rotate(120 22 22)"/>
+              <use href="#sealLeaf" transform="rotate(240 22 22)"/>
+              <circle cx="22" cy="22" r="2.8" fill="#ffe39b"/>
+            </svg>
             <span class="kh">បើកសំបុត្រ</span>
             <span class="en">Open Invitation</span>
           </button>
@@ -187,23 +194,11 @@
         id="myVideo"
         src="assets/images/V1.mp4"
         poster="assets/images/Rectangle1.png"
+        muted
         playsinline
         preload="none"
       ></video>
 
-      <button
-        id="soundBtn"
-        type="button"
-        aria-label="Mute sound"
-        aria-pressed="false"
-      >
-        <svg class="icon i-on" aria-hidden="true"><use href="#i-volume" /></svg>
-        <svg class="icon i-off" aria-hidden="true">
-          <use href="#i-volume-x" />
-        </svg>
-        <span class="kh">សំឡេង</span>
-        <span class="en">Sound</span>
-      </button>
       <button id="viewLetterBtn" type="button">
         <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
         <span class="kh">មើលសំបុត្រ</span>
@@ -213,47 +208,60 @@
 
     <main class="app">
 
-
       <!-- HOME -->
-      <section id="home">
+      <section id="home" tabindex="-1">
         <div class="sub anim">
           <span class="kh">សិរីសួស្តីអាពាហ៍ពិពាហ៍</span>
           <span class="en">Wedding Celebration</span>
         </div>
+        <img class="wedding-portrait anim" src="assets/images/Rectangle1.png"
+             width="440" height="916" alt="Pum Siven &amp; Kun Sreymao" />
         <div class="names anim">
           <span class="kh">ពុំ ស៊ីវ៉ែន <em>&amp;</em> គុន ស្រីម៉ៅ</span>
           <span class="en">Pum Siven <em>&amp;</em> Kun Sreymao</span>
         </div>
-        <div class="flourish anim" aria-hidden="true">
-          <svg viewBox="0 0 160 20" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M0 10H62M98 10h62"
-              stroke="currentColor"
-              stroke-width="1"
-              stroke-linecap="round"
-            />
-            <path d="M80 3l7 7-7 7-7-7Z" fill="currentColor" />
-            <circle cx="66" cy="10" r="1.6" fill="currentColor" />
-            <circle cx="94" cy="10" r="1.6" fill="currentColor" />
-          </svg>
-        </div>
-        <p class="txt anim">
-          <span class="kh">ថ្ងៃអង្គារ ទី១៨ ខែឧសភា ឆ្នាំ២០២៧</span>
-          <span class="en">Tuesday, 18 May 2027</span>
-        </p>
-        <button class="scroll" type="button" aria-label="Scroll to details">
-          <svg class="icon" aria-hidden="true">
-            <use href="#i-chevron-down" />
-          </svg>
-        </button>
+        <time class="wedding-details anim" datetime="2027-05-18T17:00:00+07:00">
+          <strong class="kh">ថ្ងៃអង្គារ ទី១៨ ខែឧសភា ឆ្នាំ២០២៧</strong>
+          <strong class="en">Tuesday, 18 May 2027</strong>
+          <span class="kh">ម៉ោង ៥:០០ ល្ងាច</span>
+          <span class="en">5:00 PM</span>
+          <span class="kh">ត្រូវនឹងថ្ងៃ១៣កើត ខែពិសាខ ឆ្នាំមមែ នព្វស័ក ព.ស.២៥៧០</span>
+          <span class="en">13th waxing day of Pisakh · Year of the Goat · 2570 BE</span>
+        </time>
       </section>
 
       <!-- FAMILY -->
       <section id="family" class="rv">
-        <h2>
-          <span class="kh">សិរីសួស្តីអាពាហ៍ពិពាហ៍</span>
-          <span class="en">Wedding Celebration</span>
-        </h2>
+        <div class="fam">
+          <div class="fcard">
+            <div class="col-label">
+              <span class="kh">មាតាបិតាខាងប្រុស</span
+              ><span class="en">Groom’s Parents</span>
+            </div>
+            <div class="p">
+              <span class="kh">លោក វ៉ា វ៉ុល</span
+              ><span class="en">Mr. Va Vol</span>
+            </div>
+            <div class="p">
+              <span class="kh">លោកស្រី ជឹម សុផាត</span
+              ><span class="en">Mrs. Chim Sophart</span>
+            </div>
+          </div>
+          <div class="fcard">
+            <div class="col-label">
+              <span class="kh">មាតាបិតាខាងស្រី</span
+              ><span class="en">Bride’s Parents</span>
+            </div>
+            <div class="p">
+              <span class="kh">លោក អូន វ៉ាន់</span
+              ><span class="en">Mr. Oun Vann</span>
+            </div>
+            <div class="p">
+              <span class="kh">លោកស្រី ស៊ីវ សាម៉ុន</span
+              ><span class="en">Mrs. Siv Samorn</span>
+            </div>
+          </div>
+        </div>
         <div class="orn"></div>
         <p class="txt">
           <span class="kh"
@@ -264,54 +272,6 @@
             celebrating this blessed union</span
           >
         </p>
-        <h2 class="h2-sm">
-          <span class="kh">ក្រុមគ្រួសារទាំងសងខាង</span>
-          <span class="en">Families of the Groom &amp; Bride</span>
-        </h2>
-        <div class="fam">
-          <div class="fcard">
-            <div class="col-label">
-              <span class="kh">ខាងកូនប្រុស</span
-              ><span class="en">Groom’s Side</span>
-            </div>
-            <div class="p">
-              <span class="kh">លោក វ៉ា វ៉ុល</span
-              ><span class="en">Mr. Va Vol</span>
-            </div>
-            <div class="p">
-              <span class="kh">លោកស្រី ជឹម សុផាត</span
-              ><span class="en">Mrs. Chim Sophart</span>
-            </div>
-            <div class="role">
-              <span class="kh">កូនប្រុស</span><span class="en">Son</span>
-            </div>
-            <div class="nm">
-              <span class="kh">ពុំ ស៊ីវ៉ែន</span
-              ><span class="en">Pum Siven</span>
-            </div>
-          </div>
-          <div class="fcard">
-            <div class="col-label">
-              <span class="kh">ខាងកូនស្រី</span
-              ><span class="en">Bride’s Side</span>
-            </div>
-            <div class="p">
-              <span class="kh">លោក អូន វ៉ាន់</span
-              ><span class="en">Mr. Oun Vann</span>
-            </div>
-            <div class="p">
-              <span class="kh">លោកស្រី ស៊ីវ សាម៉ុន</span
-              ><span class="en">Mrs. Siv Samorn</span>
-            </div>
-            <div class="role">
-              <span class="kh">កូនស្រី</span><span class="en">Daughter</span>
-            </div>
-            <div class="nm">
-              <span class="kh">គុន ស្រីម៉ៅ</span
-              ><span class="en">Kun Sreymao</span>
-            </div>
-          </div>
-        </div>
         <h2 class="h2-sm">
           <span class="kh">មានកិត្តិយសសូមគោរពអញ្ជើញ</span>
           <span class="en">We Respectfully Invite</span>
@@ -332,6 +292,137 @@
         </p>
       </section>
 
+      <nav class="quicknav" id="quicknav">
+        <div class="qn-dropdown" id="qnDropdown">
+          <button
+            class="qn-trigger"
+            id="qnTrigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="qnMenu"
+          >
+            <svg class="icon qn-icon" id="qnTriggerIcon" aria-hidden="true">
+              <use href="#i-heart" />
+            </svg>
+            <span class="qn-label" aria-hidden="true"
+              ><span class="kh" id="qnTriggerKh">គ្រួសារ</span
+              ><span class="en" id="qnTriggerEn">Family</span></span
+            >
+            <svg class="icon qn-chevron" aria-hidden="true">
+              <use href="#i-chevron-down" />
+            </svg>
+          </button>
+          <div
+            class="qn-menu"
+            id="qnMenu"
+            role="menu"
+            aria-label="Jump to section"
+          >
+            <button
+              class="qn-item active"
+              type="button"
+              role="menuitem"
+              data-target="family"
+            >
+              <svg class="icon qn-icon" aria-hidden="true">
+                <use href="#i-heart" />
+              </svg>
+              <span class="kh">គ្រួសារ</span><span class="en">Family</span>
+            </button>
+            <button
+              class="qn-item"
+              type="button"
+              role="menuitem"
+              data-target="date"
+            >
+              <svg class="icon qn-icon" aria-hidden="true">
+                <use href="#i-calendar" />
+              </svg>
+              <span class="kh">កាលបរិច្ឆេទ</span
+              ><span class="en">Save the Date</span>
+            </button>
+            <button
+              class="qn-item"
+              type="button"
+              role="menuitem"
+              data-target="countdown"
+            >
+              <svg class="icon qn-icon" aria-hidden="true">
+                <use href="#i-hourglass" />
+              </svg>
+              <span class="kh">រាប់ថយក្រោយ</span><span class="en">Countdown</span>
+            </button>
+            <button
+              class="qn-item"
+              type="button"
+              role="menuitem"
+              data-target="schedule"
+            >
+              <svg class="icon qn-icon" aria-hidden="true">
+                <use href="#i-clock" />
+              </svg>
+              <span class="kh">កម្មវិធី</span><span class="en">Schedule</span>
+            </button>
+            <button
+              class="qn-item"
+              type="button"
+              role="menuitem"
+              data-target="venue"
+            >
+              <svg class="icon qn-icon" aria-hidden="true">
+                <use href="#i-map-pin" />
+              </svg>
+              <span class="kh">ទីតាំង</span><span class="en">Venue</span>
+            </button>
+            <button
+              class="qn-item"
+              type="button"
+              role="menuitem"
+              data-target="gallery"
+            >
+              <svg class="icon qn-icon" aria-hidden="true">
+                <use href="#i-image" />
+              </svg>
+              <span class="kh">រូបភាព</span><span class="en">Gallery</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lang qn-lang" role="group" aria-label="Language">
+          <button type="button" data-l="kh" aria-pressed="true">KH</button>
+          <button type="button" data-l="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+
+      <!-- SAVE THE DATE -->
+      <section id="date" class="rv">
+        <h2><span class="kh">ខែឧសភា</span><span class="en">May</span></h2>
+        <time class="date-display" datetime="2027-05-18T17:00:00+07:00">
+          <span><span class="kh">ថ្ងៃអង្គារ</span><span class="en">Tuesday</span></span>
+          <strong><span class="kh">១៨</span><span class="en">18</span></strong>
+          <span><span class="kh">៥:០០ ល្ងាច</span><span class="en">5:00 PM</span></span>
+        </time>
+        <p class="year"><span class="kh">២០២៧</span><span class="en">2027</span></p>
+        <details class="month">
+          <summary><span class="kh">មើលប្រតិទិន</span><span class="en">View month</span></summary>
+          <div class="cal">
+            <h4>
+              <span class="kh">ខែឧសភា ២០២៧</span>
+              <span class="en">May 2027</span>
+            </h4>
+            <div class="grid" id="grid"></div>
+          </div>
+        </details>
+        <div class="calendar-actions">
+          <button class="btn btn-line" id="addCal" type="button">Google Calendar</button>
+          <a class="btn btn-line" id="saveCal" download="Siven-Sreymao.ics">
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>
+            <span class="kh">បន្ថែមទៅប្រតិទិន</span>
+            <span class="en">Save to calendar</span>
+          </a>
+        </div>
+      </section>
+
       <!-- COUNTDOWN -->
       <section id="countdown" class="rv">
         <h2>
@@ -339,14 +430,6 @@
           <span class="en">Counting Down to the Day</span>
         </h2>
         <div class="orn"></div>
-        <div class="dateline">
-          <span class="kh"
-            >ថ្ងៃអង្គារ ទី១៨ ខែឧសភា ឆ្នាំ២០២៧<br />វេលាម៉ោង ៥:០០ ល្ងាច</span
-          >
-          <span class="en"
-            >Tuesday, 18 May 2027<br />At 5:00 in the Evening</span
-          >
-        </div>
         <div class="cd">
           <div>
             <b id="d">--</b><span class="kh">ថ្ងៃ</span
@@ -369,100 +452,6 @@
           <span class="kh">ថ្ងៃមង្គលដ៏រំភើបបានមកដល់ហើយ</span>
           <span class="en">The joyful day has arrived</span>
         </p>
-      </section>
-
-      <!-- SAVE THE DATE -->
-      <section id="date" class="rv">
-        <h2>
-          <span class="kh">សូមរក្សាទុកកាលបរិច្ឆេទ</span>
-          <span class="en">Save the Date</span>
-        </h2>
-        <div class="orn"></div>
-        <div class="nm couple">
-          <span class="kh">ពុំ ស៊ីវ៉ែន &amp; គុន ស្រីម៉ៅ</span>
-          <span class="en">Pum Siven &amp; Kun Sreymao</span>
-        </div>
-        <div class="cal">
-          <h4>
-            <span class="kh">ខែឧសភា ២០២៧</span>
-            <span class="en">May 2027</span>
-          </h4>
-          <div class="grid" id="grid"></div>
-        </div>
-        <button class="btn btn-line" id="addCal" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>
-          <span class="kh">បន្ថែមទៅប្រតិទិន</span>
-          <span class="en">Add to calendar</span>
-        </button>
-      </section>
-
-      <!-- VENUE -->
-      <section id="venue" class="rv">
-        <div class="sub">
-          <span class="kh">អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស</span>
-          <span class="en">You’re Invited</span>
-        </div>
-        <h2>
-          <span class="kh">ទីតាំងកម្មវិធី</span>
-          <span class="en">The Venue</span>
-        </h2>
-        <div class="orn"></div>
-        <div class="vname">
-          <span class="kh"
-            >ភូមិព្រៃសំរោង ឃុំព្រៃពោន ស្រុកកំពង់ត្របែក ខេត្តព្រៃវែង</span
-          >
-          <span class="en"
-            >Prey Samraong Village, Prey Poun Commune, Kampong Trabek District,
-            Prey Veng Province.</span
-          >
-        </div>
-        <p class="txt">
-          <span class="kh"
-            >លើផ្លូវ St 312 “ផ្សារករអណ្ដើក-ស្វាយអាង៉ោង” ជាប់ក្លោងទ្វារវត្ត
-            ពេជ្ររតន៍</span
-          >
-          <span class="en"
-            >On Street 312 (Kror Andoeuk - Svay Angong Road), next to the
-            entrance gate of PichRoth pagoda.</span
-          >
-        </p>
-        <div class="qr">
-          <img
-            src="assets/images/qr.png"
-            alt="QR code for directions"
-            onerror="this.replaceWith(document.createTextNode('QR'))"
-          />
-        </div>
-        <p class="hint">
-          <span class="kh">ស្កេន QR ដើម្បីមើលទីតាំង</span>
-          <span class="en">Scan the QR code for directions</span>
-        </p>
-        <a
-          class="btn"
-          target="_blank"
-          rel="noopener"
-          href="https://maps.app.goo.gl/tjS3XYM9EuLsvVmq8"
-        >
-          <svg class="icon" aria-hidden="true"><use href="#i-map" /></svg>
-          <span class="kh">មើលផែនទី</span>
-          <span class="en">View Map</span>
-        </a>
-        <h2 class="h2-sm">
-          <span class="kh">ផែនទីទៅកាន់ទីតាំង</span>
-          <span class="en">Location Map</span>
-        </h2>
-        <div class="map">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d840.0888579077571!2d105.56135126951753!3d11.026217315669204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTHCsDAxJzM0LjQiTiAxMDXCsDMzJzQzLjIiRQ!5e1!3m2!1sen!2skh!4v1790958658250!5m2!1sen!2skh"
-            width="600"
-            height="450"
-            style="border: 0"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            title="Wedding venue map"
-          ></iframe>
-        </div>
       </section>
 
       <!-- SCHEDULE -->
@@ -547,18 +536,116 @@
         </p>
       </section>
 
+      <!-- VENUE -->
+      <section id="venue" class="rv">
+        <div class="sub">
+          <span class="kh">អញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយស</span>
+          <span class="en">You’re Invited</span>
+        </div>
+        <h2>
+          <span class="kh">ទីតាំងកម្មវិធី</span>
+          <span class="en">The Venue</span>
+        </h2>
+        <div class="orn"></div>
+        <div class="vname">
+          <span class="kh"
+            >ភូមិព្រៃសំរោង ឃុំព្រៃពោន ស្រុកកំពង់ត្របែក ខេត្តព្រៃវែង</span
+          >
+          <span class="en"
+            >Prey Samraong Village, Prey Poun Commune, Kampong Trabek District,
+            Prey Veng Province.</span
+          >
+        </div>
+        <p class="txt">
+          <span class="kh"
+            >លើផ្លូវ St 312 “ផ្សារករអណ្ដើក-ស្វាយអាង៉ោង” ជាប់ក្លោងទ្វារវត្ត
+            ពេជ្ររតន៍</span
+          >
+          <span class="en"
+            >On Street 312 (Kror Andoeuk - Svay Angong Road), next to the
+            entrance gate of PichRoth pagoda.</span
+          >
+        </p>
+        <div class="map">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d840.0888579077571!2d105.56135126951753!3d11.026217315669204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTHCsDAxJzM0LjQiTiAxMDXCsDMzJzQzLjIiRQ!5e1!3m2!1sen!2skh!4v1790958658250!5m2!1sen!2skh"
+            width="600"
+            height="450"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            title="Wedding venue map"
+          ></iframe>
+        </div>
+        <a
+          class="btn"
+          target="_blank"
+          rel="noopener"
+          href="https://maps.app.goo.gl/tjS3XYM9EuLsvVmq8"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-map" /></svg>
+          <span class="kh">មើលផែនទី</span>
+          <span class="en">View Map</span>
+        </a>
+        <details class="directions">
+          <summary><span class="kh">លេខកូដ QR</span><span class="en">Directions QR code</span></summary>
+          <div class="qr">
+            <img
+              src="assets/images/qr.png"
+              alt="QR code for directions"
+              onerror="this.replaceWith(document.createTextNode('QR'))"
+            />
+          </div>
+          <p class="hint">
+            <span class="kh">ស្កេន QR ដើម្បីមើលទីតាំង</span>
+            <span class="en">Scan the QR code for directions</span>
+          </p>
+        </details>
+      </section>
+
       <!-- GALLERY -->
       <section id="gallery" class="rv">
         <h2>
-          <span class="kh">វិចិត្រសាល</span>
-          <span class="en">Our Gallery</span>
+          <span class="kh">រូបភាពអនុស្សាវរីយ៍</span>
+          <span class="en">Our Memories</span>
         </h2>
         <div class="orn"></div>
-        <div class="gallery-grid" id="gal"></div>
+        <div class="photo-deck" id="gal"></div>
+        <div id="photoDots" class="photo-dots"></div>
         <p class="hint">
           <span class="kh">ចុចលើរូបភាព ដើម្បីមើលពង្រីក</span>
-          <span class="en">Tap a photo to enlarge</span>
+          <span class="en">Swipe to browse · Tap the center photo to enlarge</span>
         </p>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="rv">
+        <h2>
+          <span class="kh">ទំនាក់ទំនងម្ចាស់កម្មវិធី</span>
+          <span class="en">Contact the Hosts</span>
+        </h2>
+        <div class="orn"></div>
+        <div class="call">
+          <a href="tel:098912454">
+            <span class="call-ico"
+              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
+            ></span>
+            <span class="call-num">
+              <span class="kh">០៩៨ ៩១២ ៤៥៤</span>
+              <span class="en">098 912 454</span>
+            </span>
+          </a>
+          <a href="tel:011303989">
+            <span class="call-ico"
+              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
+            ></span>
+            <span class="call-num">
+              <span class="kh">០១១ ៣០៣ ៩៨៩</span>
+              <span class="en">011 303 989</span>
+            </span>
+          </a>
+        </div>
       </section>
 
       <!-- GRATITUDE + APOLOGY -->
@@ -607,34 +694,10 @@
             children’s wedding, with the warmest friendship.</span
           >
         </p>
-      </section>
-
-      <!-- CONTACT -->
-      <section id="contact" class="rv">
-        <h2>
-          <span class="kh">ទំនាក់ទំនងម្ចាស់កម្មវិធី</span>
-          <span class="en">Contact the Hosts</span>
-        </h2>
         <div class="orn"></div>
-        <div class="call">
-          <a href="tel:098912454">
-            <span class="call-ico"
-              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
-            ></span>
-            <span class="call-num">
-              <span class="kh">០៩៨ ៩១២ ៤៥៤</span>
-              <span class="en">098 912 454</span>
-            </span>
-          </a>
-          <a href="tel:011303989">
-            <span class="call-ico"
-              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
-            ></span>
-            <span class="call-num">
-              <span class="kh">០១១ ៣០៣ ៩៨៩</span>
-              <span class="en">011 303 989</span>
-            </span>
-          </a>
+        <div class="nm couple">
+          <span class="kh">ពុំ ស៊ីវ៉ែន &amp; គុន ស្រីម៉ៅ</span>
+          <span class="en">Pum Siven &amp; Kun Sreymao</span>
         </div>
         <a class="btn" href="#home">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
@@ -649,107 +712,6 @@
       </footer>
     </main>
 
-    <div class="quicknav" id="quicknav">
-      <div class="qn-dropdown" id="qnDropdown">
-        <button
-          class="qn-trigger"
-          id="qnTrigger"
-          type="button"
-          aria-expanded="false"
-          aria-controls="qnMenu"
-        >
-          <svg class="icon qn-icon" id="qnTriggerIcon" aria-hidden="true">
-            <use href="#i-heart" />
-          </svg>
-          <span class="qn-label" aria-hidden="true"
-            ><span class="kh" id="qnTriggerKh">គ្រួសារ</span
-            ><span class="en" id="qnTriggerEn">Family</span></span
-          >
-          <svg class="icon qn-chevron" aria-hidden="true">
-            <use href="#i-chevron-down" />
-          </svg>
-        </button>
-        <div
-          class="qn-menu"
-          id="qnMenu"
-          role="menu"
-          aria-label="Jump to section"
-        >
-          <button
-            class="qn-item active"
-            type="button"
-            role="menuitem"
-            data-target="family"
-          >
-            <svg class="icon qn-icon" aria-hidden="true">
-              <use href="#i-heart" />
-            </svg>
-            <span class="kh">គ្រួសារ</span><span class="en">Family</span>
-          </button>
-          <button
-            class="qn-item"
-            type="button"
-            role="menuitem"
-            data-target="countdown"
-          >
-            <svg class="icon qn-icon" aria-hidden="true">
-              <use href="#i-hourglass" />
-            </svg>
-            <span class="kh">រាប់ថយក្រោយ</span><span class="en">Countdown</span>
-          </button>
-          <button
-            class="qn-item"
-            type="button"
-            role="menuitem"
-            data-target="date"
-          >
-            <svg class="icon qn-icon" aria-hidden="true">
-              <use href="#i-calendar" />
-            </svg>
-            <span class="kh">កាលបរិច្ឆេទ</span
-            ><span class="en">Save the Date</span>
-          </button>
-          <button
-            class="qn-item"
-            type="button"
-            role="menuitem"
-            data-target="venue"
-          >
-            <svg class="icon qn-icon" aria-hidden="true">
-              <use href="#i-map-pin" />
-            </svg>
-            <span class="kh">ទីតាំង</span><span class="en">Venue</span>
-          </button>
-          <button
-            class="qn-item"
-            type="button"
-            role="menuitem"
-            data-target="schedule"
-          >
-            <svg class="icon qn-icon" aria-hidden="true">
-              <use href="#i-clock" />
-            </svg>
-            <span class="kh">កម្មវិធី</span><span class="en">Schedule</span>
-          </button>
-          <button
-            class="qn-item"
-            type="button"
-            role="menuitem"
-            data-target="gallery"
-          >
-            <svg class="icon qn-icon" aria-hidden="true">
-              <use href="#i-image" />
-            </svg>
-            <span class="kh">រូបភាព</span><span class="en">Gallery</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="lang qn-lang" role="group" aria-label="Language">
-        <button type="button" data-l="kh" aria-pressed="true">KH</button>
-        <button type="button" data-l="en" aria-pressed="false">EN</button>
-      </div>
-    </div>
     <button id="top" type="button" aria-label="Back to top">
       <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
     </button>
