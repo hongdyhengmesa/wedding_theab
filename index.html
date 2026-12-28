@@ -34,7 +34,7 @@
           display: none !important;
         }
         .quicknav,
-        #top {
+        .footer-lang {
           display: none !important;
         }
         .rv {
@@ -56,6 +56,22 @@
       focusable="false"
       xmlns="http://www.w3.org/2000/svg"
     >
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M2 10 12 2l10 8m-18-1v12h5v-7h6v7h5V9"/>
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24">
+        <path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <path d="M14 14h2v2h-2zM21 14v2m-7 5h4v-2m3 2h.01"/>
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M4 16a9 9 0 1 1 4 4l-6 2Z"/>
+      </symbol>
       <symbol id="i-heart" viewBox="0 0 24 24">
         <path
           d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
@@ -292,108 +308,6 @@
         </p>
       </section>
 
-      <nav class="quicknav" id="quicknav">
-        <div class="qn-dropdown" id="qnDropdown">
-          <button
-            class="qn-trigger"
-            id="qnTrigger"
-            type="button"
-            aria-expanded="false"
-            aria-controls="qnMenu"
-          >
-            <svg class="icon qn-icon" id="qnTriggerIcon" aria-hidden="true">
-              <use href="#i-heart" />
-            </svg>
-            <span class="qn-label" aria-hidden="true"
-              ><span class="kh" id="qnTriggerKh">គ្រួសារ</span
-              ><span class="en" id="qnTriggerEn">Family</span></span
-            >
-            <svg class="icon qn-chevron" aria-hidden="true">
-              <use href="#i-chevron-down" />
-            </svg>
-          </button>
-          <div
-            class="qn-menu"
-            id="qnMenu"
-            role="menu"
-            aria-label="Jump to section"
-          >
-            <button
-              class="qn-item active"
-              type="button"
-              role="menuitem"
-              data-target="family"
-            >
-              <svg class="icon qn-icon" aria-hidden="true">
-                <use href="#i-heart" />
-              </svg>
-              <span class="kh">គ្រួសារ</span><span class="en">Family</span>
-            </button>
-            <button
-              class="qn-item"
-              type="button"
-              role="menuitem"
-              data-target="date"
-            >
-              <svg class="icon qn-icon" aria-hidden="true">
-                <use href="#i-calendar" />
-              </svg>
-              <span class="kh">កាលបរិច្ឆេទ</span
-              ><span class="en">Save the Date</span>
-            </button>
-            <button
-              class="qn-item"
-              type="button"
-              role="menuitem"
-              data-target="countdown"
-            >
-              <svg class="icon qn-icon" aria-hidden="true">
-                <use href="#i-hourglass" />
-              </svg>
-              <span class="kh">រាប់ថយក្រោយ</span><span class="en">Countdown</span>
-            </button>
-            <button
-              class="qn-item"
-              type="button"
-              role="menuitem"
-              data-target="schedule"
-            >
-              <svg class="icon qn-icon" aria-hidden="true">
-                <use href="#i-clock" />
-              </svg>
-              <span class="kh">កម្មវិធី</span><span class="en">Schedule</span>
-            </button>
-            <button
-              class="qn-item"
-              type="button"
-              role="menuitem"
-              data-target="venue"
-            >
-              <svg class="icon qn-icon" aria-hidden="true">
-                <use href="#i-map-pin" />
-              </svg>
-              <span class="kh">ទីតាំង</span><span class="en">Venue</span>
-            </button>
-            <button
-              class="qn-item"
-              type="button"
-              role="menuitem"
-              data-target="gallery"
-            >
-              <svg class="icon qn-icon" aria-hidden="true">
-                <use href="#i-image" />
-              </svg>
-              <span class="kh">រូបភាព</span><span class="en">Gallery</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="lang qn-lang" role="group" aria-label="Language">
-          <button type="button" data-l="kh" aria-pressed="true">KH</button>
-          <button type="button" data-l="en" aria-pressed="false">EN</button>
-        </div>
-      </nav>
-
       <!-- SAVE THE DATE -->
       <section id="date" class="rv">
         <h2><span class="kh">ខែឧសភា</span><span class="en">May</span></h2>
@@ -471,6 +385,7 @@
               ><span class="kh">៥:០០ ព្រឹក</span
               ><span class="en">5:00 AM</span></time
             >
+            <img class="event-icon" src="assets/images/pro-img/img1.png" alt="" width="40" height="40" />
             <p>
               <span class="kh">ពិធីក្រុងពាលី</span
               ><span class="en">Krong Peali Ceremony</span>
@@ -481,6 +396,7 @@
               ><span class="kh">៦:៣០ ព្រឹក</span
               ><span class="en">6:30 AM</span></time
             >
+            <img class="event-icon" src="assets/images/pro-img/img3.png" alt="" width="40" height="40" />
             <p>
               <span class="kh">ជួបជុំភ្ញៀវកិត្តិយសដើម្បីរៀបចំហែជំនូន</span
               ><span class="en">Guests Gather for the Fruit Procession</span>
@@ -491,6 +407,7 @@
               ><span class="kh">៧:០០ ព្រឹក</span
               ><span class="en">7:00 AM</span></time
             >
+            <img class="event-icon" src="assets/images/pro-img/img3.png" alt="" width="40" height="40" />
             <p>
               <span class="kh">ហែជំនូនចូលរោងជ័យ និងរៀបរាប់ផ្លែឈើ ៥ស មុខ</span
               ><span class="en"
@@ -504,6 +421,7 @@
               ><span class="kh">១១:០០ ព្រឹក</span
               ><span class="en">11:00 AM</span></time
             >
+            <img class="event-icon" src="assets/images/pro-img/img1.png" alt="" width="40" height="40" />
             <p>
               <span class="kh">ពិធីសំពះផ្ទឹម</span
               ><span class="en">Sompeas Ptem Ceremony</span>
@@ -514,6 +432,7 @@
               ><span class="kh">១១:៣០ ថ្ងៃត្រង់</span
               ><span class="en">11:30 AM</span></time
             >
+            <img class="event-icon" src="assets/images/pro-img/img2.png" alt="" width="40" height="40" />
             <p>
               <span class="kh">អញ្ជើញភ្ញៀវពិសាអាហារថ្ងៃត្រង់</span
               ><span class="en">Lunch Reception</span>
@@ -524,6 +443,7 @@
               ><span class="kh">៥:០០ ល្ងាច</span
               ><span class="en">5:00 PM</span></time
             >
+            <img class="event-icon" src="assets/images/pro-img/img2.png" alt="" width="40" height="40" />
             <p>
               <span class="kh">អញ្ជើញភ្ញៀវពិសាភោជនាហារពេលល្ងាច</span
               ><span class="en">Evening Reception Dinner</span>
@@ -588,7 +508,7 @@
           <span class="kh">មើលផែនទី</span>
           <span class="en">View Map</span>
         </a>
-        <details class="directions">
+        <details class="directions" id="directions">
           <summary><span class="kh">លេខកូដ QR</span><span class="en">Directions QR code</span></summary>
           <div class="qr">
             <img
@@ -707,14 +627,40 @@
       </section>
 
       <footer>
+        <nav class="footer-links" aria-label="More sections">
+          <a href="#family"><span class="kh">គ្រួសារ</span><span class="en">Family</span></a>
+          <a href="#countdown"><span class="kh">រាប់ថយក្រោយ</span><span class="en">Countdown</span></a>
+          <a href="#schedule"><span class="kh">កម្មវិធី</span><span class="en">Schedule</span></a>
+        </nav>
+        <div class="lang footer-lang" role="group" aria-label="Language">
+          <button type="button" data-l="kh" aria-pressed="true">KH</button>
+          <button type="button" data-l="en" aria-pressed="false">EN</button>
+        </div>
         <span class="kh">រក្សាសិទ្ធដោយ ផ្ទះអូនរាជបោះពុម្ព</span>
         <span class="en">© Oun Reach Print House</span>
       </footer>
     </main>
 
-    <button id="top" type="button" aria-label="Back to top">
-      <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
-    </button>
+    <nav class="quicknav" id="quicknav" aria-label="Wedding invitation">
+      <a href="#home" data-kh="ទំព័រដើម" data-en="Home" aria-label="ទំព័រដើម">
+        <svg class="icon" aria-hidden="true"><use href="#i-home" /></svg>
+      </a>
+      <a href="#date" data-kh="កាលបរិច្ឆេទ" data-en="Wedding date" aria-label="កាលបរិច្ឆេទ">
+        <svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>
+      </a>
+      <a href="#venue" data-kh="ទីតាំង" data-en="Venue" aria-label="ទីតាំង">
+        <svg class="icon" aria-hidden="true"><use href="#i-map-pin" /></svg>
+      </a>
+      <a href="#gallery" data-kh="រូបភាព" data-en="Gallery" aria-label="រូបភាព">
+        <svg class="icon" aria-hidden="true"><use href="#i-camera" /></svg>
+      </a>
+      <a href="#directions" data-kh="លេខកូដ QR សម្រាប់ទីតាំង" data-en="Directions QR code" aria-label="លេខកូដ QR សម្រាប់ទីតាំង">
+        <svg class="icon" aria-hidden="true"><use href="#i-qr" /></svg>
+      </a>
+      <a href="#contact" data-kh="ទំនាក់ទំនង" data-en="Contact" aria-label="ទំនាក់ទំនង">
+        <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
+      </a>
+    </nav>
     <div id="lb" inert role="dialog" aria-modal="true" aria-label="Photo viewer">
       <button class="lb-close" type="button" aria-label="Close">
         <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>

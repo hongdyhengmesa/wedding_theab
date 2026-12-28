@@ -14,6 +14,10 @@ function setLang(l){
   document.documentElement.lang = l === 'kh' ? 'km' : 'en';
   try { localStorage.setItem('lang', l); } catch (e) {}
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  navLinks.forEach(link => {
+    link.title = link.dataset[l];
+    link.setAttribute('aria-label', link.title);
+  });
   buildCal();
   tick();
 }
@@ -42,7 +46,7 @@ for (let i = 0; i < 18; i++) {
 
 // Disable scrolling at the start
 document.body.style.overflow = 'hidden';
-const invitation = $$('.app, #quicknav, #top');
+const invitation = $$('.app, #quicknav');
 invitation.forEach(el => el.inert = true);
 
 // A single audio player keeps its position across the cover, video and letter.
@@ -294,61 +298,20 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowRight') stepLightbox(1);
 });
 
-/* quick-jump dropdown navigation (reference style) */
-const qn = $('#qnDropdown');
-const qnTrigger = $('#qnTrigger');
-const qnItems = $$('#qnMenu .qn-item');
-const qnTriggerKh = $('#qnTriggerKh');
-const qnTriggerEn = $('#qnTriggerEn');
-const qnTriggerIcon = $('#qnTriggerIcon');
-const qnTriggerIconUse = qnTriggerIcon ? qnTriggerIcon.querySelector('use') : null;
-
-function setQnActive(item){
-  if (!item) return;
-  qnItems.forEach(b => b.classList.toggle('active', b === item));
-  const khLabel = item.querySelector('.kh');
-  const enLabel = item.querySelector('.en');
-  if (qnTriggerKh && khLabel) qnTriggerKh.textContent = khLabel.textContent;
-  if (qnTriggerEn && enLabel) qnTriggerEn.textContent = enLabel.textContent;
-  const use = item.querySelector('.qn-icon use');
-  if (qnTriggerIconUse && use) qnTriggerIconUse.setAttribute('href', use.getAttribute('href'));
-}
-function setQnOpen(open){
-  if (!qn || !qnTrigger) return;
-  if (open) {
-    const {top, bottom} = qnTrigger.getBoundingClientRect();
-    const below = innerHeight - bottom;
-    qn.classList.toggle('below', below > top);
-    qn.style.setProperty('--menu-room', Math.max(top, below) - 20 + 'px');
-  }
-  qn.classList.toggle('open', open);
-  qnTrigger.setAttribute('aria-expanded', String(open));
-}
-if (qnTrigger) {
-  qnTrigger.onclick = e => {
-    e.stopPropagation();
-    setQnOpen(!qn.classList.contains('open'));
-  };
-}
-qnItems.forEach(item => {
-  item.onclick = () => {
-    const target = document.getElementById(item.dataset.target);
-    setQnOpen(false);
-    if (target) target.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'});
+/* Keep the highlighted icon in document order, even though QR follows Gallery in the bar. */
+const navLinks = $$('#quicknav a');
+const destinations = $$('.app [id]').filter(el => navLinks.some(link => link.hash === '#' + el.id));
+const directions = $('#directions');
+navLinks.forEach(link => {
+  link.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const target = $(link.hash);
+    if (target === directions) directions.open = true;
+    target.scrollIntoView({behavior:reduceMotion ? 'auto' : 'smooth'});
   };
 });
-document.addEventListener('click', e => {
-  if (qn && !qn.contains(e.target)) setQnOpen(false);
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') setQnOpen(false);
-});
 
-const qnTargets = qnItems
-  .map(item => ({item, sec: document.getElementById(item.dataset.target)}))
-  .filter(x => x.sec);
-
-/* scroll: reveal, quick-nav highlight, back-to-top */
 const revealEls = $$('.rv');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(entries => {
@@ -368,24 +331,23 @@ function onScroll(){
   if (scrollQueued) return;
   scrollQueued = true;
   requestAnimationFrame(() => {
-    // Probe just below the top of the viewport so short sections can still be active.
-    const y = scrollY + Math.min(innerHeight * 0.28, 180);
-    let current = null;
-    qnTargets.forEach(({item, sec}) => {
-      if (sec.offsetTop <= y && sec.offsetTop + sec.offsetHeight > y) current = item;
-    });
-    if (current && !current.classList.contains('active')) setQnActive(current);
-
-    const top = $('#top');
-    if (top) top.classList.toggle('show', scrollY > 600);
+    const marker = Math.min(innerHeight * .3, 220);
+    let current = destinations[0];
+    for (const section of destinations) {
+      if (section === directions && !directions.open) continue;
+      if (section.getBoundingClientRect().top <= marker + 1) current = section;
+    }
+    for (const link of navLinks) {
+      if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
     scrollQueued = false;
   });
 }
 addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', onScroll);
+directions.addEventListener('toggle', onScroll);
 onScroll();
-
-const topBtn = $('#top');
-if (topBtn) topBtn.onclick = () => scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'});
 
 let savedLang = 'kh';
 try { savedLang = localStorage.getItem('lang') || 'kh'; } catch (e) {}
