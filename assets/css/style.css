@@ -38,11 +38,13 @@ img{max-width:100%}
 /* Printed invitation */
 .app{
   position:relative;
-  max-width:600px;
-  margin:auto;
   padding-bottom:calc(110px + env(safe-area-inset-bottom));
 }
-.app::before,.app::after,footer::before,footer::after{
+.app > :is(section:not(#home),footer){
+  max-width:600px;
+  margin-inline:auto;
+}
+footer::before,footer::after{
   content:"";
   position:absolute;
   width:clamp(62px,19vw,94px);
@@ -50,10 +52,9 @@ img{max-width:100%}
   background:url(../images/gold-corner.svg) center/contain no-repeat;
   pointer-events:none;
 }
-.app::before,.app::after{top:12px}
 footer::before,footer::after{bottom:16px;scale:1 -1}
-.app::before,footer::before{left:12px}
-.app::after,footer::after{right:12px;transform:scaleX(-1)}
+footer::before{left:12px}
+footer::after{right:12px;transform:scaleX(-1)}
 body.ready .gold-petals{position:fixed;z-index:3;opacity:.55}
 /* ============ icons & base controls ============ */
 .svg-sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
@@ -89,7 +90,7 @@ h2{
   text-wrap:balance;
 
 }
-h2 .en{
+h2 > .en{
   display:block;
   margin-top:6px;
   font-family:'EB Garamond',serif;
@@ -126,14 +127,13 @@ h2 .en{
 .hint .en{font-style:italic;font-size:1.02em}
 
 /* ornamental divider */
-.orn,#home .sub::before{
+.orn{
   display:block;
   width:138px;
   height:36px;
   margin:6px auto 20px;
   background:url(../images/lotus-gold.svg) center/contain no-repeat;
 }
-#home .sub::before{content:"";width:175px;height:60px;margin-bottom:6px}
 
 /* ============ buttons ============ */
 .btn{
@@ -240,7 +240,7 @@ body.kh .lang [data-l=kh],body.en .lang [data-l=en]{
   padding:calc(4svh + env(safe-area-inset-top)) 12px calc(3.5svh + env(safe-area-inset-bottom));
   text-shadow:0 2px 8px #130700aa;
 }
-.cover-photo,.stationery::before,.gold-petals{position:absolute;inset:0;pointer-events:none}
+.cover-photo,.stationery::before,.wedding-hero::before,.gold-petals{position:absolute;inset:0;pointer-events:none}
 .cover-photo{
   width:100%;
   height:100%;
@@ -248,7 +248,7 @@ body.kh .lang [data-l=kh],body.en .lang [data-l=en]{
   object-position:center 11%;
   z-index:-3;
 }
-.stationery::before{
+.stationery::before,.wedding-hero::before{
   content:"";
   z-index:-2;
   background:
@@ -272,15 +272,17 @@ body.kh .lang [data-l=kh],body.en .lang [data-l=en]{
   to{transform:translate(3vw,110vh) rotate(420deg) rotateY(180deg)}
 }
 .cover-lang{
-  position:absolute;
-  top:calc(14px + env(safe-area-inset-top));
-  left:calc(14px + env(safe-area-inset-left));
+  position:fixed;
+  top:calc(16px + env(safe-area-inset-top));
+  right:calc(14px + 44px + 10px + env(safe-area-inset-right));
+  z-index:1;
   background:#2c1b0a99;
 }
 #cover .lang button{color:#fff1cc}
 #cover .lang button[aria-pressed=true]{background:#886d2e}
 .cover-heading,.cover-details{animation:frameIn .9s var(--ease) both}
-.cover-heading h1{
+.cover-heading :is(h1,h2){
+  margin:0;
   font:400 26px 'Moulpali',serif;
   color:#ffda79;
   line-height:1;
@@ -351,11 +353,12 @@ body.kh .lang [data-l=kh],body.en .lang [data-l=en]{
   .cover-photo{top:9%;height:91%;object-position:50% 0}
   .stationery::before{background:linear-gradient(#180b04 9%,#200d05c9 19%,#37160726 36%,#3516044d 49%,#1b0903cc 74%,#130702ef)}
 }
+@media(max-width:740px){
+  .stationery{padding-top:calc(64px + env(safe-area-inset-top))}
+}
 @media(max-width:620px){
-  .stationery{padding-top:calc(54px + env(safe-area-inset-top))}
   .cover-names{font-size:clamp(18px,5.5vw,25px)}
   .cover-date{font-size:clamp(11px,3.15vw,14px)}
-  .cover-lang{top:calc(9px + env(safe-area-inset-top))}
 }
 @media(max-height:630px){
   .stationery{padding-bottom:12px}
@@ -465,76 +468,47 @@ body:has(#lb.show) #soundBtn{right:auto;left:16px}
 #viewLetterBtn .icon{width:19px;height:19px}
 
 /* ============ home ============ */
-#home{
-  padding:clamp(88px,13svh,130px) 24px 0;
+#home{padding:0}
+.wedding-hero{
+  --height:clamp(340px,62svh,540px);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:min(100%,600px,calc(var(--height) * 1.25));
+  height:var(--height);
+  margin-inline:auto;
+  padding:calc(20px + env(safe-area-inset-top)) 12px 0;
+  background:#1c0d06;
+  color:white;
+  text-shadow:0 2px 8px #130700aa;
 }
-#home .sub{letter-spacing:normal}
-.wedding-portrait{
-  display:block;
-  width:min(76vw,350px);
-  height:auto;
-  aspect-ratio:3/4;
-  object-fit:cover;
-  object-position:50% 33%;
-  padding:6px;
-  margin:14px auto 10px;
-  border:2px solid var(--gold);
-  border-radius:15px;
-  background:var(--cream);
-  box-shadow:0 10px 25px #64451f29;
+.wedding-hero .cover-photo{
+  top:0;
+  height:100%;
+  object-position:50% 9%;
 }
-#home .sub .kh{
-  display:block;
-  font-family:'Moulpali',serif;
-  font-size:clamp(1.08rem,5.2vw,1.42rem);
-  line-height:1.9;
-  color:var(--heading);
+.wedding-hero::before{
+  background:linear-gradient(#190c06ee,#210e07c9 18%,#31170626 40%,#240f051a 74%,#160800ad);
 }
-#home .sub .en{
-  display:block;
-  margin-top:4px;
-  font-family:'EB Garamond',serif;
-  font-size:1.05rem;
-  font-weight:700;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--muted);
+.wedding-hero .cover-heading{animation:none}
+.wedding-hero .cover-heading svg{width:min(73vw,300px)}
+.wedding-hero .cover-names{font-size:clamp(18px,4.9vw,26px)}
+body.ready .wedding-hero .cover-heading{animation:frameIn .9s var(--ease) both}
+@media(max-width:620px){
+  .wedding-hero{padding-top:calc(34px + env(safe-area-inset-top))}
+  .wedding-hero .cover-photo{top:9%;height:91%;object-position:center top}
+  .wedding-hero::before{background:linear-gradient(#190c06 9%,#210e07cc 22%,#31170626 43%,#240f051a 74%,#160800ad)}
 }
-#home .names{
-  margin:18px 0 22px;
-  line-height:1.5;
-  text-shadow:0 3px 16px #ac772936;
-}
-#home .names .kh{
-  display:block;
-  font-family:'Moulpali',serif;
-  font-size:clamp(1.9rem,9vw,2.9rem);
-  line-height:1.7;
-  color:var(--heading);
-}
-#home .names .en{
-  display:block;
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(2rem,9.4vw,3.05rem);
-  line-height:1.2;
-  color:var(--heading);
-}
-#home .names em{
-  display:block;
-  line-height:1.2;
-  font-family:'EB Garamond',serif;
-  font-size:.6em;
-  margin:7px 0 14px;
-  font-style:normal;
-  vertical-align:.1em;
-  color:var(--gold);
+@media(max-height:630px){
+  .wedding-hero .cover-heading svg{width:220px}
+  .wedding-hero .cover-names{font-size:18px}
 }
 .wedding-details{
   display:grid;
   gap:5px;
-  max-width:360px;
-  margin:auto;
-  padding:14px 0;
+  width:min(90%,360px);
+  margin:clamp(14px,3svh,28px) auto 0;
+  padding:12px 0;
   border-block:1.5px solid var(--gold);
   font-size:clamp(.77rem,3vw,.91rem);
   line-height:1.8;
@@ -544,11 +518,7 @@ body:has(#lb.show) #soundBtn{right:auto;left:16px}
 .wedding-details strong{font-size:1.2em;color:var(--ink)}
 .wedding-details .en{font-size:1.14em}
 .wedding-details strong.en{font-size:1.38em}
-body.ready #home .anim{animation:heroIn .8s var(--ease) both}
-body.ready #home .anim:nth-child(1){animation-delay:.05s}
-body.ready #home .names{animation:heroIn .8s .18s var(--ease) both}
-body.ready #home .wedding-portrait{animation-delay:.12s}
-body.ready .wedding-details{animation-delay:.4s}
+body.ready .wedding-details{animation:heroIn .8s .25s var(--ease) both}
 
 /* Parents */
 #family{padding-top:clamp(40px,11vw,64px)}
@@ -1086,8 +1056,6 @@ footer .kh{font-size:.8rem}
 /* ============ responsive ============ */
 @media (max-width:390px){
   section{padding-left:18px;padding-right:18px}
-  #home .names .en{font-size:clamp(1.8rem,9vw,2.25rem)}
-  #home{padding-left:20px;padding-right:20px}
   .lb-prev{left:6px}
   .lb-next{right:6px}
 }
@@ -1096,6 +1064,7 @@ footer .kh{font-size:.8rem}
   html{scroll-behavior:auto}
   *,*::before,*::after{
     animation-duration:.001ms!important;
+    animation-delay:0s!important;
     animation-iteration-count:1!important;
     transition-duration:.001ms!important;
   }

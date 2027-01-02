@@ -337,6 +337,10 @@ function onScroll(){
       if (section === directions && !directions.open) continue;
       if (section.getBoundingClientRect().top <= marker + 1) current = section;
     }
+    // The last section can reach the bottom before its heading reaches the marker.
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      current = destinations[destinations.length - 1];
+    }
     for (const link of navLinks) {
       if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

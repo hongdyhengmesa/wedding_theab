@@ -226,15 +226,24 @@
 
       <!-- HOME -->
       <section id="home" tabindex="-1">
-        <div class="sub anim">
-          <span class="kh">សិរីសួស្តីអាពាហ៍ពិពាហ៍</span>
-          <span class="en">Wedding Celebration</span>
-        </div>
-        <img class="wedding-portrait anim" src="assets/images/Rectangle1.png"
-             width="440" height="916" alt="Pum Siven &amp; Kun Sreymao" />
-        <div class="names anim">
-          <span class="kh">ពុំ ស៊ីវ៉ែន <em>&amp;</em> គុន ស្រីម៉ៅ</span>
-          <span class="en">Pum Siven <em>&amp;</em> Kun Sreymao</span>
+        <div class="wedding-hero">
+          <img class="cover-photo" src="assets/images/Rectangle1.png"
+               width="440" height="916" alt="Pum Siven &amp; Kun Sreymao" />
+          <header class="cover-heading">
+            <h2>
+              <svg viewBox="0 0 360 76">
+                <defs><path id="weddingArc" d="M5 67 Q180 -2 355 67" /></defs>
+                <text text-anchor="middle" fill="currentColor">
+                  <textPath class="kh" href="#weddingArc" startOffset="50%">សិរីសួស្តីអាពាហ៍ពិពាហ៍</textPath>
+                  <textPath class="en" href="#weddingArc" startOffset="50%">Wedding Celebration</textPath>
+                </text>
+              </svg>
+            </h2>
+            <p class="cover-names">
+              <span class="kh">ពុំ ស៊ីវ៉ែន <small>និង</small> គុន ស្រីម៉ៅ</span>
+              <span class="en">Pum Siven <small>&amp;</small> Kun Sreymao</span>
+            </p>
+          </header>
         </div>
         <time class="wedding-details anim" datetime="2027-05-18T17:00:00+07:00">
           <strong class="kh">ថ្ងៃអង្គារ ទី១៨ ខែឧសភា ឆ្នាំ២០២៧</strong>
@@ -539,35 +548,6 @@
         </p>
       </section>
 
-      <!-- CONTACT -->
-      <section id="contact" class="rv">
-        <h2>
-          <span class="kh">ទំនាក់ទំនងម្ចាស់កម្មវិធី</span>
-          <span class="en">Contact the Hosts</span>
-        </h2>
-        <div class="orn"></div>
-        <div class="call">
-          <a href="tel:098912454">
-            <span class="call-ico"
-              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
-            ></span>
-            <span class="call-num">
-              <span class="kh">០៩៨ ៩១២ ៤៥៤</span>
-              <span class="en">098 912 454</span>
-            </span>
-          </a>
-          <a href="tel:011303989">
-            <span class="call-ico"
-              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
-            ></span>
-            <span class="call-num">
-              <span class="kh">០១១ ៣០៣ ៩៨៩</span>
-              <span class="en">011 303 989</span>
-            </span>
-          </a>
-        </div>
-      </section>
-
       <!-- GRATITUDE + APOLOGY -->
       <section id="thanks" class="rv">
         <h2>
@@ -618,6 +598,35 @@
         <div class="nm couple">
           <span class="kh">ពុំ ស៊ីវ៉ែន &amp; គុន ស្រីម៉ៅ</span>
           <span class="en">Pum Siven &amp; Kun Sreymao</span>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="rv">
+        <h2>
+          <span class="kh">ទំនាក់ទំនងម្ចាស់កម្មវិធី</span>
+          <span class="en">Contact the Hosts</span>
+        </h2>
+        <div class="orn"></div>
+        <div class="call">
+          <a href="tel:098912454">
+            <span class="call-ico"
+              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
+            ></span>
+            <span class="call-num">
+              <span class="kh">០៩៨ ៩១២ ៤៥៤</span>
+              <span class="en">098 912 454</span>
+            </span>
+          </a>
+          <a href="tel:011303989">
+            <span class="call-ico"
+              ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
+            ></span>
+            <span class="call-num">
+              <span class="kh">០១១ ៣០៣ ៩៨៩</span>
+              <span class="en">011 303 989</span>
+            </span>
+          </a>
         </div>
         <a class="btn" href="#home">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
